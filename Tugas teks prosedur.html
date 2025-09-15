@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cara Membuang Sampah Sesuai Jenisnya — Makalah Interaktif</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hero.is-primary { background: linear-gradient(135deg,#10b981,#06b6d4); }
+    .box { background: #f9fafb; }
+    footer { margin-top: 20px; padding: 20px; background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <section class="hero is-primary">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">Cara Membuang Sampah Sesuai Jenisnya</h1>
+        <h2 class="subtitle">Teks Prosedur — tujuan, alat & bahan, langkah-langkah, dan simpulan.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="columns">
+        <!-- Main content -->
+        <div class="column is-two-thirds">
+          <div class="box">
+            <h3 class="title is-4">1. Tujuan</h3>
+            <p>Menjaga kebersihan bukan sekadar rutinitas, melainkan kewajiban kita. Dengan membuang sampah sesuai jenisnya, kita membantu bumi tetap sehat dan generasi mendatang terlindungi.</p>
+          </div>
+
+          <div class="box">
+            <h3 class="title is-4">2. Alat dan Bahan</h3>
+            <ul>
+              <li>Sampah yang akan dibuang (organik, anorganik, atau B3)</li>
+              <li>Tempat sampah sesuai kategori (organik, anorganik, B3)</li>
+              <li>Catatan: B3 = Bahan Berbahaya dan Beracun</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h3 class="title is-4">3. Langkah-langkah</h3>
+            <div class="content">
+              <ol>
+                <li><strong>Sadari tanggung jawab:</strong> Ambil sampah yang ada di tanganmu. Ingatlah bahwa satu benda kecil bisa berdampak besar bagi lingkungan.</li>
+                <li><strong>Pisahkan sesuai jenisnya:</strong> Organik (sisa makanan, daun, kulit buah), Anorganik (plastik, botol, kaleng, kertas), B3 (baterai, lampu neon, obat kadaluarsa).</li>
+                <li><strong>Temukan wadah yang tepat:</strong> Hijau untuk organik, kuning untuk anorganik, merah untuk B3.</li>
+                <li><strong>Letakkan dengan penuh kesadaran:</strong> Masukkan sampah ke tempatnya, pastikan tidak berserakan.</li>
+                <li><strong>Akhiri dengan kepedulian:</strong> Cuci tangan, lalu lihat sekeliling. Lingkungan yang bersih adalah bukti kepedulian kita.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3 class="title is-4">4. Simpulan</h3>
+            <p>Setiap kali kita membuang sampah pada tempatnya, kita bukan hanya menjaga kebersihan, tetapi juga menulis cerita tentang masa depan bumi yang lebih baik.</p>
+          </div>
+
+          <div class="buttons">
+            <button class="button is-primary" onclick="window.print()">Cetak / Print</button>
+            <button class="button is-light" id="toggleTheme">Ringkaskan</button>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="column">
+          <div class="box">
+            <h4 class="title is-5">Daftar Isi</h4>
+            <ol>
+              <li>Tujuan</li>
+              <li>Alat dan Bahan</li>
+              <li>Langkah-langkah</li>
+              <li>Simpulan</li>
+            </ol>
+          </div>
+
+          <div class="box">
+            <h4 class="title is-5">Jenis Tempat Sampah</h4>
+            <div class="tags">
+              <span class="tag is-success is-light">Organik (Hijau)</span>
+              <span class="tag is-warning is-light">Anorganik (Kuning)</span>
+              <span class="tag is-danger is-light">B3 (Merah)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p>&copy; <span id="year"></span> Tugas Teks Prosedur • Dibuat oleh Ihsan K.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('toggleTheme');
+    let compact = false;
+    toggle.addEventListener('click', ()=>{
+      compact = !compact;
+      document.querySelectorAll('.box .content li').forEach(li => {
+        if(compact) li.style.display = 'none'; else li.style.display = 'list-item';
+      });
+      toggle.textContent = compact ? 'Perluas' : 'Ringkaskan';
+    });
+  </script>
+</body>
+</html>
